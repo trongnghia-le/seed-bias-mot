@@ -8,10 +8,6 @@ Code, pre-registered protocol and results for measuring *seed bias* in multi-obj
 ![Protocol](https://img.shields.io/badge/protocol-pre--registered-2a78d6)
 ![License: MIT](https://img.shields.io/badge/license-MIT-1baf7a)
 
-<p align="center">
-  <img src="paper/graphical_abstract.png" alt="A seed tracker's output is reviewed into ground truth; the seed then scores higher on it" width="720">
-</p>
-
 ---
 
 ## The question
@@ -73,7 +69,6 @@ code/
 └── utils/files.py               hashing and provenance helpers
 docs/PROTOCOL.md                 pre-registered protocol with dated amendments A1–A9
 notebooks/                       Kaggle notebooks (detection cache, ReID tracker, A9)
-paper/                           manuscript (LaTeX), figures, highlights, graphical abstract
 results/                         reports and the numbers quoted in the paper
 tests/                           pytest suite
 tools/                           CLI and the Kaggle scripts
@@ -172,7 +167,8 @@ not redistribute any video, frame or ground truth; please follow each dataset's 
 
 ## Citation
 
-The paper is under preparation. Until it is published, please cite this repository:
+The paper is under review; its manuscript is not included in this repository. Until it is published, please cite
+this repository:
 
 ```bibtex
 @misc{le2026seedbias,
@@ -190,8 +186,6 @@ University of Economics Ho Chi Minh City (UEH), Vietnam.
 
 ## License
 
-The code and documentation are released under the [MIT License](LICENSE). Exceptions: the manuscript in
-`paper/` (text, figures, highlights, graphical abstract and PDF) is not covered and remains with the authors;
-`paper/prletters.sty` is Elsevier's journal style file and keeps its own LaTeX Project Public License; the
-datasets keep their own licenses and are not included. The ReID notebook installs BoxMOT (AGPL-3.0) at run time
+The code and documentation are released under the [MIT License](LICENSE). The datasets keep their own licenses
+and are not included. The ReID notebook installs BoxMOT (AGPL-3.0) at run time
 on Kaggle; no BoxMOT code is included in this repository.

@@ -1,6 +1,7 @@
 # Paper outline — seed bias in tracker-assisted MOT GT annotation
 
-Status: the manuscript is `paper/main.tex`; this outline is the original plan. Format follows the Pattern
+Status: the manuscript is `paper/main.tex`, kept locally and not published in the repository while under
+review; this outline is the original plan. Format follows the Pattern
 Recognition Letters Guide for Authors (read 21 October 2026) and its mandatory authorship and formats form:
 elsarticle with `prletters.sty`, double column, at most 7 pages including references, numbered references,
 abstract of at most 200 words, highlights in a separate file (`paper/highlights.tex`, 3-5 bullets of at most
