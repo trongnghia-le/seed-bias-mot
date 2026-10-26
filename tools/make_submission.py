@@ -5,7 +5,7 @@
 Copies the LaTeX source with flat figure paths (the submission system may not keep folders),
 the compiled PDF, highlights and graphical abstract, the filled authorship form (local only,
 gitignored) and writes the highlights and a draft cover letter as Word files. Rerun after any
-change to the manuscript; the output folder is replaced.
+change to the manuscript; the files it writes are overwritten, other files in the folder are kept.
 """
 import argparse
 import re
@@ -49,14 +49,11 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     args = ap.parse_args()
     out = args.out
-    guide = out / '00_HUONG_DAN_NOP_BAI.md'           # hand-written submission guide: kept across reruns
-    kept = guide.read_bytes() if guide.exists() else None
-    if out.exists():
-        shutil.rmtree(out)
+    # Replace only what this script writes; any other file in the folder (guides, notes) is left alone.
     src = out / '01_latex_source'
+    if src.exists():
+        shutil.rmtree(src)
     src.mkdir(parents=True)
-    if kept:
-        guide.write_bytes(kept)
 
     tex = (PAPER / 'main.tex').read_text(encoding='utf-8')
     (src / 'main.tex').write_text(tex.replace('{figures/', '{'), encoding='utf-8')
