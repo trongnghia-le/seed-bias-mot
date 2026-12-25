@@ -430,3 +430,92 @@ result, ranking analysis or protocol comparison.
    The regenerated motion-seeded GTs must reproduce the main run's IDTP for the eight systems exactly, or the
    analysis stops.
 4. The ReID tracker does not enter the ranking (H2) or protocol (H3) analyses.
+
+### A10 — item 3 FROZEN 26/12/2026; all other items DRAFT, NOT APPROVED (after all A1–A9 results; before any result defined below)
+
+**Status.** Item 3 (sample size) is frozen and may be run: Nghĩa asked for its number on 26/12/2026. Nothing else in A10
+may be run until Nghĩa approves it, the fields marked TO DECIDE are filled, and the
+word DRAFT is replaced by the approval date in a commit of its own.
+
+**Rationale.** The reviews of the first submission raised two points that the existing data cannot answer: the reviewer
+model was never compared with people, and the H2 null does not reproduce false positives that carry a real track's
+label. The condition of Section 6 for the human study is therefore met. All simulation results of A1–A9 were known
+when A10 was written; the paper must say so. No A1–A9 endpoint or result is replaced or removed.
+
+1. **Seed-swap contrast S.** For two seeds A and B and the annotations G_A, G_B of the same clips:
+   `S(A, B) = ½ { [M(A; G_A) − M(B; G_A)] + [M(B; G_B) − M(A; G_B)] }`.
+   - S equals ½[SA(A, B) + SA(B, A)] exactly: the GT_true terms cancel. It can be computed without GT_true.
+   - What S does not measure: the split of the bias between A and B, and any bias that both seeds share (e.g. objects
+     missed by the shared detector). It is an average over the two directions, not the bias of one seeded GT.
+   - In the simulation, the mean of S over seed pairs is the H1 endpoint already reported, so S adds no new simulated
+     evidence. Its use is in the human study.
+   - **Precedent.** Berzak et al. (EMNLP 2016) had people correct the output of two parsers on the same sentences and
+     compared both parsers on both gold standards. The design is not new and must not be claimed as new. What was not
+     found in the searches of 26/12/2026 is its use for MOT. This search was short; a full one is due before submission.
+
+2. **Human study (H4, the only confirmatory test in A10).**
+   - **Hypothesis:** S ≥ δ, with δ = 0.01 IDF1 as in A5, on DanceTrack.
+   - **Seeds:** ByteTrack and BoT-SORT, both on YOLO11x, with the existing outputs. They are chosen because published
+     datasets were seeded with these two association methods, not by the size of their effect. The simulated S of this
+     pair at θ_ref was already known: 0.143 on DanceTrack, against a mean of 0.160 over all pairs.
+   - **Clips:** at most one per DanceTrack validation sequence, so clips are independent. Number K and length L come
+     from item 3. Sequences and start frames are drawn with a fixed random seed, without looking at error counts.
+     Trackers run on the full sequence; their output is then cropped.
+   - **Assignment:** two annotators. On each clip one corrects seed A and the other corrects seed B, so nobody sees a
+     clip twice. Each annotator gets each seed on half of the clips, by a random draw fixed in advance.
+   - **Blinding:** the seed's name is hidden, ids are randomly renumbered, and file names are opaque. The annotators do
+     not see GT_true, scores or each other's work. They get one written guideline, fixed before the pilot.
+   - **Annotators:** TO DECIDE. People who do not know the hypothesis are preferred. Co-authors have read the paper, so
+     they can be blind to the seed but not to the hypothesis; if they annotate, the paper says so.
+   - **Tool:** CVAT on a local machine. No frame is uploaded to an outside service. Time per clip is recorded.
+   - **Analysis:** IDF1 pooled over clips, preprocessing as in A2, BCa 95% interval from 10 000 resamples of clips,
+     stratified by assignment group.
+   - **Decision:** lower bound > δ: H4 holds. Upper bound < δ: the bias is below the relevance threshold for these
+     annotators, and the paper is reframed accordingly. Otherwise: inconclusive. The result is reported in all three
+     cases. No clip is added after S has been seen.
+
+3. **Sample size, computed before recruiting (FROZEN 26/12/2026).** On the existing DanceTrack tracks, simulate the
+   design of item 2 for L ∈ {10, 20, 30} s and K ∈ {8, 12, 16, 20, 25}, at r = 0.75, p_fp = 0.1, a = 1 and mean
+   q ∈ {0.5, 0.75, 0.9}, with 500 repetitions per case. A sequence shorter than L is used whole.
+   - Two versions: every annotation has the same q; or q differs between annotations, drawn from a Beta distribution
+     with the stated mean and standard deviation 0.15. The second is used for the choice, because people differ.
+   - Power = share of repetitions whose BCa lower bound exceeds δ (clips resampled within assignment group, 2000
+     resamples per repetition for planning; the study itself uses 10 000).
+   - Choose the (K, L) with the fewest boxes to check that reaches 80% power at mean q = 0.75; the power at mean
+     q = 0.9 is reported next to it. Also report, per clip, the boxes to check and the numbers of missed runs, FP runs
+     and identity episodes, from which the hours are estimated. Time per action is an assumption until the pilot.
+   - Budget: TO DECIDE after this computation. If no (K, L) fits it, the study is not run as confirmatory. These are
+     planning numbers, not evidence.
+
+4. **Pilot.** Four MOT17 clips, used only to test the tool and the guideline and to measure time. They never enter H4.
+   Realised r, p_fp and q may be looked at; S may not. If the projected time exceeds the budget, stop and return to
+   Nghĩa before the main study.
+
+5. **Comparison of the simulator with people (secondary).** Against GT_true, on the study clips:
+   - a missed run counts as added, and an FP run as kept, when at least half of its boxes are present in the
+     annotation; an episode counts as fixed when at least half of its boxes carry the annotated id matched to the GT id;
+   - report r, p_fp and q per annotator, and the fix rate against episode length;
+   - simulate the same clips at the measured parameters and compare the simulated S with the human S. Agreement or
+     disagreement is reported as found; the simulator is not tuned to it.
+
+6. **Null model, corrected (sensitivity analysis of H2).** Changes to A4 item 3 and A6 item 2:
+   - a kept FP run that shares its label with matched or added boxes in GT_S is placed in the null with the label of a
+     random real track that is free in all its frames; the other FP runs keep a new label, as now;
+   - if 100 time shifts fail, up to 1000 further draws also move the run by a random offset inside the extent of the
+     GT boxes of the sequence. This targets the 12% (DanceTrack) and 14% (FastTrack) of FP boxes that were not placed;
+   - report, per dataset, the boxes requested and placed for each error type, including FP on real tracks. A dataset
+     with more than 1% unplaced boxes of any type stays labelled approximate.
+   - It is run on S_r for all three datasets and reported **next to** the original H2 result, not instead of it. If a
+     dataset's interval includes 0, the claim is withdrawn for that dataset. Until then the claim is not restricted to
+     MOT17 as if it were clean: there, 50% of kept FP boxes carry a real track's label at θ_ref, the highest share.
+
+7. **Reviewer model, two extensions (sensitivity analysis of H1), at θ_ref otherwise, 10 random seeds:**
+   - **length:** logit(q_i) = α + β·log2(n_i), n_i the boxes of episode i, β ∈ {0, 0.5, 1}, with α solved per seed and
+     dataset so that the mean q_i over episodes stays 0.5. This tests the sentence of the first submission that a
+     reviewer who favours long episodes lies between the q = 0.5 and q = 1 curves, which was asserted, not shown;
+   - **reviewer mistakes:** a corrected episode receives, with probability e ∈ {0, 0.05, 0.1}, the label of the nearest
+     other object that is free in all its frames (a new label if none) instead of the right one.
+   - β = 0 and e = 0 must reproduce the A1–A9 values exactly, or the analysis stops.
+
+8. **Order.** Approval → item 3 → pilot → main study. Items 6 and 7 use only existing data and may run at any time after
+   approval. Each new code path gets a synthetic test before it touches real data.
