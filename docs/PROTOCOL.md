@@ -431,11 +431,11 @@ result, ranking analysis or protocol comparison.
    analysis stops.
 4. The ReID tracker does not enter the ranking (H2) or protocol (H3) analyses.
 
-### A10 — item 3 FROZEN 26/12/2026; all other items DRAFT, NOT APPROVED (after all A1–A9 results; before any result defined below)
+### A10 — FROZEN 26/12/2026, approved by Nghĩa (after all A1–A9 results; before any result defined below)
 
-**Status.** Item 3 (sample size) is frozen and may be run: Nghĩa asked for its number on 26/12/2026. Nothing else in A10
-may be run until Nghĩa approves it, the fields marked TO DECIDE are filled, and the
-word DRAFT is replaced by the approval date in a commit of its own.
+**Status.** Item 3 was frozen first and its planning numbers were known when the other items were approved the same day.
+No result of items 2 and 4–7 existed at the freeze. One diagnostic was run before it, on box placement only: no FP run is
+longer than the longest GT track of its unit, so the unplaced FP boxes of the old null come from collisions.
 
 **Rationale.** The reviews of the first submission raised two points that the existing data cannot answer: the reviewer
 model was never compared with people, and the H2 null does not reproduce false positives that carry a real track's
@@ -465,8 +465,8 @@ when A10 was written; the paper must say so. No A1–A9 endpoint or result is re
      clip twice. Each annotator gets each seed on half of the clips, by a random draw fixed in advance.
    - **Blinding:** the seed's name is hidden, ids are randomly renumbered, and file names are opaque. The annotators do
      not see GT_true, scores or each other's work. They get one written guideline, fixed before the pilot.
-   - **Annotators:** TO DECIDE. People who do not know the hypothesis are preferred. Co-authors have read the paper, so
-     they can be blind to the seed but not to the hypothesis; if they annotate, the paper says so.
+   - **Annotators:** two people outside the author team who are not told the hypothesis. If co-authors have to replace
+     them, the paper says so.
    - **Tool:** CVAT on a local machine. No frame is uploaded to an outside service. Time per clip is recorded.
    - **Analysis:** IDF1 pooled over clips, preprocessing as in A2, BCa 95% interval from 10 000 resamples of clips,
      stratified by assignment group.
@@ -484,8 +484,11 @@ when A10 was written; the paper must say so. No A1–A9 endpoint or result is re
    - Choose the (K, L) with the fewest boxes to check that reaches 80% power at mean q = 0.75; the power at mean
      q = 0.9 is reported next to it. Also report, per clip, the boxes to check and the numbers of missed runs, FP runs
      and identity episodes, from which the hours are estimated. Time per action is an assumption until the pilot.
-   - Budget: TO DECIDE after this computation. If no (K, L) fits it, the study is not run as confirmatory. These are
-     planning numbers, not evidence.
+   - **Outcome (results/power_seed_swap.json) and choice.** The rule selects K = 12, L = 10 s (power 0.92 at mean q = 0.75,
+     but 0.23 at 0.9). Nghĩa approved a larger study, **K = 20, L = 20 s, at most 40 hours per annotator**, because careful
+     annotators may fix about 90% of the identity errors (power 0.70 there). This departs from the rule upwards and was
+     decided before any human annotation existed. If the pilot projects more than 40 hours per annotator, the main study
+     does not start. These are planning numbers, not evidence.
 
 4. **Pilot.** Four MOT17 clips, used only to test the tool and the guideline and to measure time. They never enter H4.
    Realised r, p_fp and q may be looked at; S may not. If the projected time exceeds the budget, stop and return to
@@ -509,12 +512,14 @@ when A10 was written; the paper must say so. No A1–A9 endpoint or result is re
      dataset's interval includes 0, the claim is withdrawn for that dataset. Until then the claim is not restricted to
      MOT17 as if it were clean: there, 50% of kept FP boxes carry a real track's label at θ_ref, the highest share.
 
-7. **Reviewer model, two extensions (sensitivity analysis of H1), at θ_ref otherwise, 10 random seeds:**
+7. **Reviewer model, two extensions (sensitivity analysis of H1), one at a time, at θ_ref otherwise, 10 random seeds:**
    - **length:** logit(q_i) = α + β·log2(n_i), n_i the boxes of episode i, β ∈ {0, 0.5, 1}, with α solved per seed and
      dataset so that the mean q_i over episodes stays 0.5. This tests the sentence of the first submission that a
      reviewer who favours long episodes lies between the q = 0.5 and q = 1 curves, which was asserted, not shown;
    - **reviewer mistakes:** a corrected episode receives, with probability e ∈ {0, 0.05, 0.1}, the label of the nearest
-     other object that is free in all its frames (a new label if none) instead of the right one.
+     other object that is free in all its frames (a new label if none) instead of the right one. This is done per error
+     pair of the episode. Nearest: among other GT objects with a box at most 30 frames from the pair's first box, the
+     smallest distance between that box (the closest in time) and the pair's first box, centre to centre;
    - β = 0 and e = 0 must reproduce the A1–A9 values exactly, or the analysis stops.
 
 8. **Order.** Approval → item 3 → pilot → main study. Items 6 and 7 use only existing data and may run at any time after
