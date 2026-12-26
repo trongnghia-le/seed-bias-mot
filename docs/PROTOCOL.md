@@ -524,3 +524,37 @@ when A10 was written; the paper must say so. No A1–A9 endpoint or result is re
 
 8. **Order.** Approval → item 3 → pilot → main study. Items 6 and 7 use only existing data and may run at any time after
    approval. Each new code path gets a synthetic test before it touches real data.
+
+### A11 — FROZEN 26/12/2026, approved by Nghĩa (after the results of A10 items 3, 6 and 7; before any result defined below)
+
+**Rationale.** Two results of A10 make its plan incomplete.
+- Item 7: a reviewer who favours long episodes has a much smaller bias (mean SA at β = 1: 0.027 MOT17, 0.028 DanceTrack,
+  0.025 FastTrack; 0.069, 0.160 and 0.049 at β = 0). The sample size of item 3 assumed no length effect.
+- Item 6: the corrected null left H2 almost unchanged, but a check made after that result shows that it is a weak test.
+  At θ_ref only 2–6% of the FP boxes placed by the null overlap any tracker box, against 69–79% of the FP boxes in GT_S,
+  so their labels can hardly change a score. Item 6 must not be presented as strong evidence of robustness.
+
+1. **Sample size with length-dependent reviewers (planning, not evidence).** The simulation of A10 item 3, with the
+   same clips, draws, r, p_fp, a, (K, L) grid and power definition, for reviewers whose mean q differs between
+   annotations (SD 0.15), with logit(q_i) = α + β·log2(n_i) as in A10 item 7 and β ∈ {0, 0.5, 1}.
+   - α is solved per seed, clip length and annotation so that the mean of q_i over all episodes of the simulated clips
+     of that seed and length equals the q drawn for the annotation.
+   - β = 0 must reproduce the A10 item 3 values exactly, or the analysis stops.
+   - Hours per annotator are estimated from the work counts of item 3, with assumed seconds per GT identity / identity
+     episode / missed run / FP run of 20 / 20 / 15 / 4 (low) and 60 / 60 / 45 / 10 (high). The pilot replaces them.
+   - **Rule.** K = 20, L = 20 s is kept if its power is at least 80% at mean q = 0.75 for both β = 0.5 and β = 1.
+     Otherwise, take the design with the fewest boxes that reaches 80% in both cases and whose high estimate is at most
+     40 hours. If there is none, no design is chosen here: the options go back to Nghĩa before anyone is recruited.
+   - Also reported: the power at mean q = 0.5 and 0.9, and the share of repetitions whose upper bound is below δ.
+
+2. **H2 without false positives (post-hoc sensitivity analysis, labelled as such in the paper).** H2 as in A4 item 3 and
+   A6 items 1 and 2, with p_fp = 0 for both GT_S and the null, on S_r (r varies, q = 0.5), all three datasets, 10 random
+   seeds. Both sides then hold only GT_true objects and differ in where the missed and identity errors fall.
+   - The GT_S counts for p_fp = 0 are cells of the grid run since A4. The matching null, and hence the endpoint
+     τ(null) − τ(GT_S), has not been computed.
+   - Endpoint: the a = 0 cells (structure), BCa 95% interval over sequences. The a = 1 difference is secondary.
+   - Reading: if a dataset's interval at θ_ref with p_fp = 0 includes 0, the H2 claim is withdrawn for that dataset. If it
+     excludes 0, the claim does not depend on false positives; this does not repair the approximate null at p_fp = 0.1.
+   - Unplaced missed and identity boxes are reported. More than 1% of either type keeps the label approximate.
+
+Each new code path gets a synthetic test before it touches real data.
